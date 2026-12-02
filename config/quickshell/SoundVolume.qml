@@ -9,6 +9,8 @@ ColumnLayout {
     required property var node
     property string label: "Volume"
     property bool showMutedAsZero: false
+    property real maximum: 1
+    property var commitVolume: null
     readonly property bool available: !!(node && node.audio)
     readonly property bool displayMuted: available && showMutedAsZero && node.audio.muted
     spacing: 6
@@ -28,7 +30,7 @@ ColumnLayout {
         objectName: "soundVolumeControl"
         Layout.fillWidth: true
         implicitHeight: 32
-        from: 0; to: 1; stepSize: 0.01
+        from: 0; to: control.maximum; stepSize: 0.01
         enabled: control.available
         value: control.available && !control.displayMuted ? control.node.audio.volume : 0
         onMoved: if (control.available) {
@@ -36,6 +38,8 @@ ColumnLayout {
             control.node.audio.volume = volume;
             if (control.showMutedAsZero && volume > 0) control.node.audio.muted = false;
         }
+        onPressedChanged: if (!pressed && control.available && !control.displayMuted && control.commitVolume)
+            control.commitVolume(control.node, value)
         Accessible.name: control.label
         background: Rectangle {
             implicitWidth: 200; implicitHeight: 4

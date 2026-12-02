@@ -44,7 +44,7 @@ ColumnLayout {
             color: page.sink ? Style.SettingsTheme.muted : Style.SettingsTheme.danger
             textFormat: Text.PlainText; wrapMode: Text.Wrap
         }
-        SoundVolume { objectName: "soundOutputVolume"; Layout.fillWidth: true; node: page.sink; label: "Output volume" }
+        SoundVolume { objectName: "soundOutputVolume"; Layout.fillWidth: true; node: page.sink; label: "Output volume"; maximum: 1.5 }
         SettingsButton {
             objectName: "soundTestControl"
             text: page.busy ? "Stop test sound" : "Play test sound"
@@ -76,7 +76,7 @@ ColumnLayout {
             color: page.microphone ? Style.SettingsTheme.muted : Style.SettingsTheme.danger
             textFormat: Text.PlainText; wrapMode: Text.Wrap
         }
-        SoundVolume { objectName: "soundInputVolume"; Layout.fillWidth: true; node: page.microphone; label: "Microphone volume"; showMutedAsZero: true }
+        SoundVolume { objectName: "soundInputVolume"; Layout.fillWidth: true; node: page.microphone; label: "Microphone volume"; showMutedAsZero: true; commitVolume: page.services ? page.services.commitVolume : null }
         SettingsButton {
             objectName: "soundMeterControl"
             text: page.meterEnabled ? "Stop microphone test" : "Test microphone"

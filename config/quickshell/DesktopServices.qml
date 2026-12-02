@@ -104,6 +104,11 @@ Item {
     function scanWifi(enabled) { for (let device of wifiDevices) device.scannerEnabled = enabled; }
     function setOutput(node) { Pipewire.preferredDefaultAudioSink = node; }
     function setInput(node) { Pipewire.preferredDefaultAudioSource = node; }
+    // A capture stream can re-apply the saved route and undo a fresh mic level, so commit on release.
+    function commitVolume(node, volume) {
+        if (!node || !node.audio || node.id === undefined) return;
+        Quickshell.execDetached(["wpctl", "set-volume", String(node.id), Number(volume).toFixed(4)]);
+    }
     PwObjectTracker { objects: Pipewire.nodes.values.filter(n => !!n.audio) }
     // This monitors speaker output; it never records the microphone. Capture
     // peaks only while a non-MPRIS output stream is linked; the event-driven

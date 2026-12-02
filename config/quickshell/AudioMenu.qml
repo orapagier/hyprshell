@@ -10,7 +10,7 @@ ColumnLayout {
     required property var services
     spacing: 10
     Repeater {
-        model: [{label: "Sound", node: page.services.sink}, {label: "Microphone", node: page.services.microphone}]
+        model: [{label: "Sound", node: page.services.sink, maximum: 1.5}, {label: "Microphone", node: page.services.microphone, maximum: 1}]
         delegate: ColumnLayout {
             id: section
             required property var modelData
@@ -32,10 +32,12 @@ ColumnLayout {
                 Layout.fillWidth: true
                 // Custom visuals need a nonzero hit area for mouse dragging.
                 implicitHeight: 28
-                from: 0; to: 1; stepSize: 0.01
+                from: 0; to: section.modelData.maximum; stepSize: 0.01
                 enabled: !!(section.modelData.node && section.modelData.node.audio)
                 value: enabled ? section.modelData.node.audio.volume : 0
                 onMoved: section.modelData.node.audio.volume = value
+                onPressedChanged: if (!pressed && section.modelData.label === "Microphone" && page.services.commitVolume)
+                    page.services.commitVolume(section.modelData.node, value)
                 background: Rectangle {
                     implicitWidth: 200; implicitHeight: 4
                     x: volume.leftPadding; y: volume.height / 2 - height / 2

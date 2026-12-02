@@ -1214,7 +1214,9 @@ to the sound system's policy/state; they are not written into Hyprshell settings
 or exported by GitHub config sync. This avoids restoring another laptop's device
 names. The installer restores the Sound controls and packaged test tone, with each
 machine discovering its own hardware. Remembered volumes/defaults depend on the
-installed WirePlumber policy.
+installed WirePlumber policy. Output volume can be raised to 150%; the microphone
+stays capped at 100%. Releasing the microphone slider commits the chosen gain to
+WirePlumber, so a capture stream cannot restore an older saved level.
 
 Muting the microphone displays an empty volume slider and a Muted label while
 preserving its gain. Unmute restores the slider to the saved gain. Raising the

@@ -30,6 +30,8 @@ Item {
         property var sink: outputNode
         property var microphone: inputNode
         property var outputs: []
+        property var committed: []
+        function commitVolume(node, volume) { committed.push({node: node, volume: volume}); }
     }
     // Match the popup's background MouseArea to catch missed slider presses.
     MouseArea { anchors.fill: parent }
@@ -74,11 +76,25 @@ Item {
                 verify(audio.volume > 0.7, "Dragging must update volume while pressed");
                 mouseRelease(slider, slider.width * 0.8, slider.height / 2);
                 verify(!slider.pressed);
-                mouseClick(slider, slider.width * 0.2, slider.height / 2);
+                mouseClick(slider, slider.width * 0.1, slider.height / 2);
                 verify(audio.volume < 0.3, "Clicking the track must update volume");
+                if (i === 1) {
+                    let last = services.committed[services.committed.length - 1];
+                    compare(last.node, inputNode);
+                    fuzzyCompare(last.volume, inputAudio.volume, 0.0001);
+                }
                 audio.volume = 0.6;
                 tryCompare(slider, "value", 0.6);
             }
+        }
+
+        function test_volumeRanges() {
+            let menu = findChild(popup, "audioMenuUnderTest");
+            verify(menu !== null);
+            let controls = sliders(menu);
+            compare(controls.length, 2);
+            compare(controls[0].to, 1.5);
+            compare(controls[1].to, 1.0);
         }
     }
 }
