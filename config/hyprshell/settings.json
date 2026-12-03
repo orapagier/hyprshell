@@ -474,7 +474,7 @@
   },
   "notifications": {
     "popups": true,
-    "doNotDisturb": false,
+    "doNotDisturb": true,
     "criticalBypass": true,
     "popupSeconds": 3,
     "apps": {}
