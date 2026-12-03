@@ -1162,12 +1162,14 @@ FloatingWindow {
                                     onNavigate: section => window.section = section
                                     onSearchRequested: window.focusSearch()
                                 }
-                                SettingsAccessibility {
-                                    visible: window.section === -16
+                                SettingsPageLoader {
+                                    visible: window.uiOpened && window.section === -16
                                     Layout.fillWidth: true
-                                    settings: window.draft.accessibility
-                                    onEdited: (key, value) => window.updateAccessibility(key, value)
-                                    onNavigate: section => window.section = section
+                                    sourceComponent: SettingsAccessibility {
+                                        settings: window.draft.accessibility
+                                        onEdited: (key, value) => window.updateAccessibility(key, value)
+                                        onNavigate: section => window.section = section
+                                    }
                                 }
                                 Loader {
                                     objectName: "settingsBarEditorLoader"
@@ -1205,25 +1207,29 @@ FloatingWindow {
                                         onResetRequested: window.resetItem()
                                     }
                                 }
-                                SettingsLocking {
+                                SettingsPageLoader {
                                     id: lockPage
-                                    visible: window.section === -3
+                                    visible: window.uiOpened && window.section === -3
                                     Layout.fillWidth: true
-                                    settings: window.draft.locking
-                                    saved: !window.dirty && !window.saving && window.success
-                                    runtimeError: window.lockingError
-                                    onLockRequested: window.lockRequested()
-                                    onEdited: (key, value) => window.updateLocking(key, value)
+                                    sourceComponent: SettingsLocking {
+                                        settings: window.draft.locking
+                                        saved: !window.dirty && !window.saving && window.success
+                                        runtimeError: window.lockingError
+                                        onLockRequested: window.lockRequested()
+                                        onEdited: (key, value) => window.updateLocking(key, value)
+                                    }
                                 }
-                                SettingsTheme {
+                                SettingsPageLoader {
                                     id: themePage
-                                    visible: window.section === -8
+                                    visible: window.uiOpened && window.section === -8
                                     Layout.fillWidth: true
+                                    sourceComponent: SettingsTheme {}
                                 }
-                                SettingsApplications {
+                                SettingsPageLoader {
                                     id: applicationsPage
-                                    visible: window.section === -13
+                                    visible: window.uiOpened && window.section === -13
                                     Layout.fillWidth: true
+                                    sourceComponent: SettingsApplications {}
                                 }
                                 SettingsPageLoader {
                                     id: firewallPage
@@ -1294,78 +1300,92 @@ FloatingWindow {
                                         }
                                     }
                                 }
-                                SettingsRecovery {
+                                SettingsPageLoader {
                                     id: recoveryPage
                                     visible: window.uiOpened && window.section === -14
                                     Layout.fillWidth: true
-                                    ready: !window.dirty && !window.saving && window.success && window.store.loaded
-                                    onRestored: settings => {
-                                        window.editingSession = false;
-                                        window.initial = Model.copy(settings);
-                                        window.draft = Model.copy(settings);
-                                        window.store.config = Model.copy(settings);
-                                        window.store.reload();
-                                        window.editingSession = true;
+                                    sourceComponent: SettingsRecovery {
+                                        ready: !window.dirty && !window.saving && window.success && window.store.loaded
+                                        onRestored: settings => {
+                                            window.editingSession = false;
+                                            window.initial = Model.copy(settings);
+                                            window.draft = Model.copy(settings);
+                                            window.store.config = Model.copy(settings);
+                                            window.store.reload();
+                                            window.editingSession = true;
+                                        }
                                     }
                                 }
-                                SettingsDisplays {
+                                SettingsPageLoader {
                                     id: displayPage
-                                    visible: window.section === -7
+                                    visible: window.uiOpened && window.section === -7
                                     Layout.fillWidth: true
+                                    sourceComponent: SettingsDisplays {}
                                 }
-                                SettingsKeybindings {
+                                SettingsPageLoader {
                                     id: keybindingsPage
-                                    targetWindow: window
-                                    visible: window.section === -6
+                                    visible: window.uiOpened && window.section === -6
                                     Layout.fillWidth: true
-                                    onEditorRequested: if (editorScroll.contentItem) editorScroll.contentItem.contentY = 0
-                                }
-                                SettingsCleanup {
-                                    id: cleanupPage
-                                    visible: window.section === -4
-                                    Layout.fillWidth: true
-                                    resetReady: !window.dirty && !window.manualDirty && !window.saving && window.success && window.store.loaded
-                                    onRestored: settings => {
-                                        window.editingSession = false;
-                                        window.initial = Model.copy(settings);
-                                        window.draft = Model.copy(settings);
-                                        window.store.config = Model.copy(settings);
-                                        window.store.reload();
-                                        window.editingSession = true;
+                                    sourceComponent: SettingsKeybindings {
+                                        targetWindow: window
+                                        onEditorRequested: if (editorScroll.contentItem) editorScroll.contentItem.contentY = 0
                                     }
                                 }
-                                SettingsHyprskill {
+                                SettingsPageLoader {
+                                    id: cleanupPage
+                                    visible: window.uiOpened && window.section === -4
+                                    Layout.fillWidth: true
+                                    sourceComponent: SettingsCleanup {
+                                        resetReady: !window.dirty && !window.manualDirty && !window.saving && window.success && window.store.loaded
+                                        onRestored: settings => {
+                                            window.editingSession = false;
+                                            window.initial = Model.copy(settings);
+                                            window.draft = Model.copy(settings);
+                                            window.store.config = Model.copy(settings);
+                                            window.store.reload();
+                                            window.editingSession = true;
+                                        }
+                                    }
+                                }
+                                SettingsPageLoader {
                                     id: hyprskillPage
-                                    visible: window.section === -5
+                                    visible: window.uiOpened && window.section === -5
                                     Layout.fillWidth: true
+                                    sourceComponent: SettingsHyprskill {}
                                 }
-                                SettingsPower {
+                                SettingsPageLoader {
                                     id: powerPage
-                                    visible: window.section === -10
+                                    visible: window.uiOpened && window.section === -10
                                     Layout.fillWidth: true
-                                    settings: window.draft.power
-                                    runtimeError: window.powerError
-                                    batteryInfo: window.batteryInfo
-                                    onEdited: (key, value) => window.updatePower(key, value)
+                                    sourceComponent: SettingsPower {
+                                        settings: window.draft.power
+                                        runtimeError: window.powerError
+                                        batteryInfo: window.batteryInfo
+                                        onEdited: (key, value) => window.updatePower(key, value)
+                                    }
                                 }
-                                SettingsNotifications {
-                                    visible: window.section === -11
+                                SettingsPageLoader {
+                                    visible: window.uiOpened && window.section === -11
                                     Layout.fillWidth: true
-                                    settings: window.draft.notifications
-                                    applications: window.notificationApps
-                                    onEdited: (key, value) => window.updateNotifications(key, value)
+                                    sourceComponent: SettingsNotifications {
+                                        settings: window.draft.notifications
+                                        applications: window.notificationApps
+                                        onEdited: (key, value) => window.updateNotifications(key, value)
+                                    }
                                 }
                                 SoundTest {
                                     id: soundTester
                                     sink: window.audioServices ? window.audioServices.sink : null
                                     visible: window.uiOpened && window.section === -12
                                 }
-                                SettingsSound {
+                                SettingsPageLoader {
                                     id: soundPage
                                     visible: window.uiOpened && window.section === -12
                                     Layout.fillWidth: true
-                                    services: window.audioServices
-                                    testSound: soundTester
+                                    sourceComponent: SettingsSound {
+                                        services: window.audioServices
+                                        testSound: soundTester
+                                    }
                                 }
                                 SettingsPageLoader {
                                     id: bluetoothPage
@@ -1373,11 +1393,13 @@ FloatingWindow {
                                     Layout.fillWidth: true
                                     sourceComponent: SettingsBluetooth {}
                                 }
-                                SettingsInput {
-                                    visible: window.section === -9
+                                SettingsPageLoader {
+                                    visible: window.uiOpened && window.section === -9
                                     Layout.fillWidth: true
-                                    settings: window.draft.hyprland
-                                    onEdited: (key, value) => window.updateHypr(key, value)
+                                    sourceComponent: SettingsInput {
+                                        settings: window.draft.hyprland
+                                        onEdited: (key, value) => window.updateHypr(key, value)
+                                    }
                                 }
                                 Loader {
                                     objectName: "settingsAppearanceLoader"
