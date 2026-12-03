@@ -50,6 +50,7 @@ hl.bind("ALT + W", hl.dsp.exec_cmd('"$HOME/.local/bin/hyprshell-shortcut" wifi')
 hl.bind("ALT + V", hl.dsp.exec_cmd('"$HOME/.local/bin/hyprshell-shortcut" bluetooth'), { description = "Toggle Bluetooth" })
 hl.bind("ALT + B", hl.dsp.exec_cmd('"$HOME/.local/bin/hyprshell-shortcut" battery'), { description = "Toggle battery" })
 hl.bind("ALT + P", hl.dsp.exec_cmd('"$HOME/.local/bin/hyprshell-shortcut" power'), { description = "Toggle power options" })
+hl.bind("ALT + O", hl.dsp.exec_cmd("/opt/OpenCode/ai.opencode"), { description = "Open OpenCode" })
 -- Alt+L blocks keyboard input until pressed again; a config reload unlocks it.
 hl.define_submap("keyboard_locked", function()
     hl.bind("catchall", hl.dsp.no_op(), { ignore_mods = true, description = "Ignore keyboard input while locked" })
